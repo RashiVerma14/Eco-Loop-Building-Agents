@@ -1,0 +1,14 @@
+Version, 24.1;
+Building, EcoLoop Office, 0.0, Suburbs, 0.04, 0.4, FullExterior, 25, 6;
+Timestep, 12;
+RunPeriod, Summer Design Week, 7, 15, 7, 21, Sunday, Yes, Yes, No, Yes, Yes;
+ScheduleTypeLimits, Temperature, -60, 200, Continuous;
+Schedule:Compact, Baseline Cooling Setpoint, Temperature, Through: 12/31, For: Weekdays, Until: 08:00, 25.5, Until: 19:00, 22.5, Until: 24:00, 25.5, For: AllOtherDays, Until: 24:00, 25.5;
+Schedule:Compact, Baseline Heating Setpoint, Temperature, Through: 12/31, For: AllDays, Until: 24:00, 20.0;
+Zone, Office Zone, 0, 0, 0, 1, 1, autocalculate, autocalculate;
+ZoneHVAC:EquipmentConnections, Office Zone, Office Equipment, Office Inlet, , Office Node, Office Return;
+ThermostatSetpoint:DualSetpoint, Office Dual Setpoint, Baseline Heating Setpoint, Baseline Cooling Setpoint;
+ZoneControl:Thermostat, Office Thermostat, Office Zone, , ThermostatSetpoint:DualSetpoint, Office Dual Setpoint;
+Output:Variable, *, Zone Mean Air Temperature, Timestep;
+Output:Variable, *, Zone Air CO2 Concentration, Timestep;
+Output:Meter, Electricity:Facility, Timestep;
